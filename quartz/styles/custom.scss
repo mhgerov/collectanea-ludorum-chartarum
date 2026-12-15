@@ -1,3 +1,396 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ============================================================
+//  CARD ROOM — 17th-century house rules
+//  Ported from content/.obsidian/snippets/card-room-house-rules.css.
+//  Base colors and fonts are set in quartz.config.yaml (theme:); this file adds
+//  the table textures, gilt ornaments and rule-book typography on top.
+//  Dark mode = green baize; light mode = aged parchment.
+// ============================================================
+
+:root {
+  --cr-gold: #b8922a;
+  --cr-gold-bright: #d4aa44;
+  --cr-gold-dim: #7a5f1a;
+  --cr-crimson: #6b1a1a;
+  --cr-crimson-mid: #8c2828;
+  --cr-parchment: #f0e8d0;
+
+  // Role tokens, re-pointed per mode below
+  --cr-rule: var(--cr-gold-dim); // borders, flourishes
+  --cr-heading: var(--cr-crimson); // h2–h4
+  --cr-heading-strong: var(--dark); // h1 / page title
+  --cr-marker: var(--cr-gold-dim);
+  --cr-panel: rgba(122, 95, 26, 0.07); // tables, quotes, callouts
+  --cr-panel-strong: rgba(122, 95, 26, 0.14);
+  --cr-strong: var(--dark);
+}
+
+:root[saved-theme="dark"] {
+  --cr-rule: rgba(184, 146, 42, 0.45);
+  --cr-heading: var(--cr-gold);
+  --cr-heading-strong: var(--cr-gold-bright);
+  --cr-marker: var(--cr-gold);
+  --cr-panel: rgba(0, 0, 0, 0.18);
+  --cr-panel-strong: rgba(0, 0, 0, 0.3);
+  --cr-strong: var(--cr-gold-bright);
+}
+
+// ── Table surface ─────────────────────────────────────────────
+// Parchment grain (light) / woven baize (dark).
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+
+:root[saved-theme="dark"] body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.25) 80%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(184, 146, 42, 0.3);
+}
+
+// ── Site title (left sidebar) ─────────────────────────────────
+.page-title {
+  font-size: 1.55rem;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cr-rule);
+
+  a {
+    color: var(--cr-heading-strong);
+  }
+
+  &::after {
+    content: "♠ ♥ ♣ ♦";
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--bodyFont);
+    font-size: 0.8rem;
+    letter-spacing: 0.6em;
+    color: var(--cr-marker);
+  }
+}
+
+// ── Article title — the placard ───────────────────────────────
+h1.article-title {
+  position: relative;
+  text-align: center;
+  font-weight: normal;
+  font-size: 2.3rem;
+  letter-spacing: 0.04em;
+  color: var(--cr-heading-strong);
+  border-top: 2px solid var(--cr-rule);
+  border-bottom: 2px solid var(--cr-rule);
+  padding: 0.55em 1.6em;
+  margin: 1.2rem 0 0.6rem;
+
+  &::before,
+  &::after {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: var(--cr-marker);
+  }
+  &::before {
+    left: 0.5em;
+  }
+  &::after {
+    right: 0.5em;
+  }
+}
+
+.content-meta {
+  text-align: center;
+  font-style: italic;
+}
+
+// ── Rule-book body ────────────────────────────────────────────
+article {
+  h2,
+  h3,
+  h4 {
+    font-weight: normal;
+    color: var(--cr-heading);
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    text-align: center;
+    border-bottom: 1px solid var(--cr-rule);
+    padding-bottom: 0.25em;
+    margin-top: 2.4rem;
+    position: relative;
+
+    // Lift the hover "#" anchor out of the flow so the flourishes stay symmetric
+    &[id] > a[role="anchor"] {
+      position: absolute;
+      right: 0;
+      bottom: 0.3em;
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    &::before {
+      content: "— ";
+      color: var(--cr-marker);
+    }
+    &::after {
+      content: " —";
+      color: var(--cr-marker);
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-family: var(--bodyFont);
+    font-style: italic;
+    margin-top: 1.8rem;
+  }
+
+  h4 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  // EB Garamond runs small; nudge it up for reading at the table
+  p,
+  li,
+  td {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  strong {
+    color: var(--cr-strong);
+    font-weight: 600;
+  }
+
+  // Lists: fleuron bullets, gilt numerals
+  ul:not(.overflow) > li::marker {
+    content: "❧  ";
+    color: var(--cr-marker);
+  }
+  ul:not(.overflow) ul > li::marker {
+    content: "◆  ";
+    font-size: 0.7em;
+  }
+  ol > li::marker {
+    color: var(--cr-marker);
+    font-style: italic;
+    font-weight: 600;
+  }
+  ol ol {
+    list-style-type: lower-alpha;
+  }
+  li:has(> input[type="checkbox"])::marker {
+    content: none;
+  }
+
+  // Divider — "✦ ✦ ✦" across a gilt rule
+  hr {
+    border: none;
+    background: none;
+    height: 1.2em;
+    margin: 2.2rem 0;
+    position: relative;
+    overflow: visible;
+    text-align: center;
+
+    &::before {
+      content: "✦ ✦ ✦";
+      position: relative;
+      z-index: 1;
+      padding: 0 0.8em;
+      background: var(--light);
+      color: var(--cr-marker);
+      font-size: 0.8rem;
+      letter-spacing: 0.5em;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 1px solid var(--cr-rule);
+    }
+  }
+
+  // Blockquote — a ruling from the house
+  blockquote {
+    position: relative;
+    margin: 1.6em 0;
+    padding: 0.6em 1.6em 0.6em 2.4em;
+    border-left: 4px solid var(--cr-gold);
+    background: var(--cr-panel);
+    font-style: italic;
+
+    &::before {
+      content: "\201C";
+      position: absolute;
+      top: -0.05em;
+      left: 0.25em;
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--cr-marker);
+    }
+  }
+
+  // Inline code — scorer's shorthand
+  code:not(pre > code) {
+    background: var(--cr-panel-strong);
+    border: 1px solid var(--cr-rule);
+    border-radius: 2px;
+    padding: 0.05em 0.35em;
+    color: var(--cr-strong);
+  }
+
+  pre {
+    border: 1px solid var(--cr-rule);
+    border-left: 4px solid var(--cr-crimson-mid);
+    border-radius: 2px;
+    background: var(--cr-panel);
+  }
+}
+
+// ── Tables — the score ledger ─────────────────────────────────
+.table-container > table,
+article table {
+  border-collapse: collapse;
+  background: var(--cr-panel);
+  margin: 1.4em 0;
+
+  th {
+    font-family: var(--headerFont);
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    color: var(--cr-heading);
+    background: var(--cr-panel-strong);
+    border: 1px solid var(--cr-rule);
+  }
+
+  td {
+    border: 1px solid var(--cr-rule);
+    line-height: 1.5;
+  }
+
+  tr:nth-child(even) td {
+    background: var(--cr-panel);
+  }
+
+  tr:hover td {
+    background: rgba(184, 146, 42, 0.1);
+  }
+}
+
+// ── Links ─────────────────────────────────────────────────────
+article a.internal,
+article a.external {
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--cr-rule);
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+
+  &:hover {
+    color: var(--tertiary);
+    text-decoration-color: currentColor;
+  }
+}
+
+// Section anchors keep their plain look
+article a[role="anchor"] {
+  text-decoration: none;
+}
+
+// Links to PDFs (reference sheets, rulebooks) get a fleuron
+article a[href$=".pdf"]::before {
+  content: "❦";
+  display: inline-block;
+  margin-right: 0.35em;
+  color: var(--cr-marker);
+}
+
+// ── Tags — wax-seal suit markers ──────────────────────────────
+a.tag-link,
+.tags a.internal.tag-link {
+  font-family: var(--bodyFont);
+  font-style: italic;
+  background: var(--cr-crimson);
+  color: var(--cr-parchment);
+  border: 1px solid var(--cr-crimson-mid);
+  border-radius: 2px;
+  padding: 0.1em 0.55em;
+
+  &:hover {
+    color: #fff;
+    background: var(--cr-crimson-mid);
+  }
+}
+
+// ── Callouts — special rulings ────────────────────────────────
+.callout {
+  border: 1px solid var(--cr-rule);
+  border-left: 5px solid var(--cr-gold);
+  border-radius: 2px;
+  background: var(--cr-panel);
+
+  .callout-title {
+    font-family: var(--headerFont);
+    letter-spacing: 0.05em;
+  }
+
+  &[data-callout="warning"],
+  &[data-callout="danger"] {
+    border-left-color: var(--cr-crimson-mid);
+  }
+}
+
+// ── Sidebars ──────────────────────────────────────────────────
+.explorer .folder-title,
+.toc-header h3,
+.explorer .title-button h2,
+.backlinks > h3 {
+  font-family: var(--headerFont);
+  font-weight: normal;
+  letter-spacing: 0.05em;
+}
+
+.toc .toc-content a,
+.explorer a.nav-file-title {
+  font-family: var(--bodyFont);
+}
+
+.explorer .nav-file-title.active,
+.toc .toc-content a.in-view {
+  color: var(--cr-heading-strong);
+}
+
+// ── Scrollbar — worn brass ────────────────────────────────────
+::-webkit-scrollbar-thumb {
+  background: var(--cr-gold-dim);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cr-gold);
+}
+
+// ── Footer ────────────────────────────────────────────────────
+footer {
+  border-top: 1px solid var(--cr-rule);
+  padding-top: 0.8rem;
+  font-style: italic;
+}

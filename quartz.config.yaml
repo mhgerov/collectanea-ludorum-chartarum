@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: Collectanea Ludorum Chartarum
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -12,34 +12,46 @@ configuration:
     - private
     - templates
     - .obsidian
+  # "Card Room" theme, ported from content/.obsidian/snippets/card-room-house-rules.css.
+  # Dark = green baize card table, light = aged parchment; gilt accents in both.
+  # Ornaments and textures live in quartz/styles/custom.scss.
   theme:
-    fontOrigin: googleFonts
+    # Fonts are loaded by the @quartz-community/quartz-fonts plugin below, which
+    # also owns the --*Font variables; typography here is kept in sync as a fallback.
+    fontOrigin: local
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      title:
+        name: IM Fell English SC
+        weights: [400]
+      header:
+        name: IM Fell English SC
+        weights: [400]
+      body: EB Garamond
+      code:
+        name: Courier Prime
+        weights: [400, 700]
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#f0e8d0"
+        lightgray: "#d9cdb0"
+        gray: "#6e5f42"
+        darkgray: "#3d3020"
+        dark: "#1c150d"
+        secondary: "#6b1a1a"
+        tertiary: "#7a5f1a"
+        highlight: rgba(184, 146, 42, 0.14)
+        textHighlight: "#d4aa4466"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#1a2e1a"
+        lightgray: "#2e4a2e"
+        gray: "#a89a74"
+        darkgray: "#e6dcc0"
+        dark: "#f0e8d0"
+        secondary: "#d4aa44"
+        tertiary: "#b8922a"
+        highlight: rgba(184, 146, 42, 0.12)
+        textHighlight: "#b8922a55"
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -100,6 +112,25 @@ plugins:
     order: 92
   - source: "@quartz-community/quartz-fonts"
     enabled: true
+    options:
+      fontOrigin: googleFonts
+      title:
+        name: IM Fell English SC
+        weights: [400]
+      header:
+        name: IM Fell English SC
+        weights: [400]
+      body:
+        name: EB Garamond
+        weights: [400, 600]
+        includeItalic: true
+      interface:
+        name: EB Garamond
+        weights: [400, 600]
+        includeItalic: true
+      code:
+        name: Courier Prime
+        weights: [400, 700]
   - source: "@quartz-themes/core"
     enabled: false
     options:
@@ -155,7 +186,7 @@ plugins:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10

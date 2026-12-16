@@ -1,0 +1,5 @@
+- Setup
+- Tile reference
+- Combinations
+- Scoring
+- Payment

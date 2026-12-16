@@ -140,5 +140,15 @@ Example: Player wins 32 points. 32 - 26 = 6. 6/5 rounded = $1 paid from dealer.
 
 No payments if a player made Null.
 
+## Teaching the Game
+
+Level 1: Counting Cards Only
+- dealer still takes skat and discards
+- go for card points only
+  
+Level 2: Ultimo
+- declarations with payments, no tout or nolo
+- ultimo score, but no jackpots
+
 ## References
 [Pagat: Danish Tarok](https://www.pagat.com/tarot/dantarok.html)

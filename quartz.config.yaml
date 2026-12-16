@@ -12,6 +12,11 @@ configuration:
     - private
     - templates
     - .obsidian
+    # Reference sheet working files: kept in git, not published
+    - "**/*.odt"
+    - "**/*.xml"
+    - Mahjong/tile-ref.jpg
+    - Mahjong/*.md
   # "Card Room" theme, ported from content/.obsidian/snippets/card-room-house-rules.css.
   # Dark = green baize card table, light = aged parchment; gilt accents in both.
   # Ornaments and textures live in quartz/styles/custom.scss.

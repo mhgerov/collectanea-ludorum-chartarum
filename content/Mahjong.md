@@ -1,3 +1,6 @@
+---
+title: Mahjong
+---
 
 These rules are based off San Francisco Chinatown rules.
 
